@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>استمارة التسجيل | I&M School — بكالوريا 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;500;600;700;800&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy-deep: #0b1d3a;
+    --navy: #12274d;
+    --navy-light: #1c3a6b;
+    --gold: #c9a24b;
+    --gold-light: #e2c777;
+    --cream: #f7f4ec;
+    --ivory: #fffdf8;
+    --ink: #1a1f2b;
+    --ink-soft: #5a6172;
+    --line: #dcd4bd;
+    --error: #a5372d;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Tajawal', 'Cairo', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ---------- Ambient texture ---------- */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(201,162,75,0.06), transparent 40%),
+      radial-gradient(circle at 85% 90%, rgba(18,39,77,0.05), transparent 40%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ---------- Header / Hero ---------- */
+  .hero {
+    position: relative;
+    background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 55%, var(--navy-light) 100%);
+    color: var(--ivory);
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(201,162,75,0.035) 0px, rgba(201,162,75,0.035) 1px, transparent 1px, transparent 26px);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px 32px 56px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 22px;
+  }
+
+  .crest {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, var(--gold-light), var(--gold) 65%, #9c7a2e 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.35), inset 0 0 0 3px rgba(255,255,255,0.15);
+  }
+
+  .crest svg { width: 44px; height: 44px; }
+
+  .brand-name {
+    font-family: 'Amiri', serif;
+    font-size: 1.9rem;
+    letter-spacing: 0.04em;
+    color: var(--ivory);
+  }
+
+  .brand-sub {
+    font-size: 0.85rem;
+    color: var(--gold-light);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-family: 'Cairo', sans-serif;
+  }
+
+  .hero-divider {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 6px 0;
+  }
+
+  .hero-title {
+    font-family: 'Amiri', serif;
+    font-size: clamp(2.1rem, 5vw, 3rem);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .hero-year {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    color: var(--navy-deep);
+    padding: 6px 22px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 1.15rem;
+    margin-top: 4px;
+    box-shadow: 0 4px 14px rgba(201,162,75,0.35);
+  }
+
+  .hero-tagline {
+    max-width: 480px;
+    color: rgba(255,255,255,0.72);
+    font-size: 0.98rem;
+  }
+
+  /* ---------- Progress ---------- */
+  .progress-wrap {
+    max-width: 700px;
+    margin: -26px auto 0;
+    position: relative;
+    z-index: 2;
+    padding: 0 24px;
+  }
+
+  .progress-track {
+    background: var(--ivory);
+    border-radius: 18px;
+    padding: 18px 22px;
+    box-shadow: 0 10px 30px rgba(11,29,58,0.15);
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    border: 1px solid var(--line);
+  }
+
+  .progress-step {
+    flex: 1;
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    position: relative;
+    padding-top: 26px;
+  }
+
+  .progress-step::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 50%;
+    transform: translateX(50%);
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--line);
+    border: 2px solid var(--ivory);
+    box-shadow: 0 0 0 1.5px var(--line);
+    transition: background 0.3s;
+  }
+
+  .progress-step.active { color: var(--navy); font-weight: 700; }
+  .progress-step.active::before { background: var(--gold); box-shadow: 0 0 0 1.5px var(--gold); }
+
+  /* ---------- Main form container ---------- */
+  main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 48px 24px 90px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .card {
+    background: var(--ivory);
+    border-radius: 20px;
+    box-shadow: 0 16px 50px rgba(11,29,58,0.10);
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+
+  .card-header {
+    padding: 26px 34px 18px;
+    border-bottom: 1px dashed var(--line);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .card-header .num {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--gold-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-family: 'Cairo', sans-serif;
+    flex-shrink: 0;
+  }
+
+  .card-header h2 {
+    font-family: 'Cairo', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--navy-deep);
+  }
+
+  .card-header p {
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    margin-top: 2px;
+  }
+
+  .card-body {
+    padding: 30px 34px 36px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 22px;
+  }
+
+  .card-body.single { grid-template-columns: 1fr; }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .field.full { grid-column: 1 / -1; }
+
+  label {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  label .req { color: var(--gold); font-size: 0.7rem; }
+
+  input[type="text"],
+  input[type="tel"],
+  input[type="date"] {
+    border: 1.5px solid var(--line);
+    background: #fdfcf8;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--ink);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  input:focus-visible {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201,162,75,0.18);
+  }
+
+  input::placeholder { color: #b3ac9a; }
+
+  .hint { font-size: 0.74rem; color: var(--ink-soft); }
+
+  .error-msg {
+    font-size: 0.76rem;
+    color: var(--error);
+    display: none;
+  }
+
+  .field.invalid input { border-color: var(--error); }
+  .field.invalid .error-msg { display: block; }
+
+  /* Track selector */
+  .track-grid {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .track-option {
+    position: relative;
+  }
+
+  .track-option input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    cursor: pointer;
+  }
+
+  .track-option .box {
+    border: 1.5px solid var(--line);
+    background: #fdfcf8;
+    border-radius: 10px;
+    padding: 12px 10px;
+    text-align: center;
+    font-size: 0.84rem;
+    color: var(--ink);
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .track-option input:checked + .box {
+    border-color: var(--gold);
+    background: linear-gradient(135deg, rgba(201,162,75,0.14), rgba(201,162,75,0.06));
+    color: var(--navy-deep);
+    font-weight: 700;
+    box-shadow: inset 0 0 0 1px var(--gold);
+  }
+
+  .track-option input:focus-visible + .box {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  /* Fee banner */
+  .fee-banner {
+    margin: 0 34px 6px;
+    background: linear-gradient(135deg, var(--navy-deep), var(--navy));
+    border-radius: 14px;
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--ivory);
+  }
+
+  .fee-banner .label {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.75);
+  }
+
+  .fee-banner .amount {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--gold-light);
+    font-family: 'Cairo', sans-serif;
+  }
+
+  /* Commitment */
+  .commit {
+    margin: 22px 34px 0;
+    background: #fbf9f2;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px 24px;
+  }
+
+  .commit-title {
+    font-weight: 700;
+    color: var(--navy-deep);
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+  }
+
+  .commit p {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    margin-bottom: 14px;
+  }
+
+  .checkbox-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+  }
+
+  .checkbox-row input {
+    margin-top: 3px;
+    width: 18px;
+    height: 18px;
+    accent-color: var(--gold);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .checkbox-row span { font-size: 0.85rem; color: var(--ink); }
+
+  /* Submit */
+  .submit-wrap {
+    padding: 30px 34px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  button.submit {
+    width: 100%;
+    max-width: 340px;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    color: var(--navy-deep);
+    border: none;
+    padding: 16px 24px;
+    border-radius: 12px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 10px 26px rgba(201,162,75,0.35);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+
+  button.submit:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(201,162,75,0.45); }
+  button.submit:active { transform: translateY(0); }
+  button.submit:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+  .submit-note { font-size: 0.76rem; color: var(--ink-soft); text-align: center; }
+
+  /* Footer strip */
+  .footer-strip {
+    max-width: 760px;
+    margin: 34px auto 0;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    text-align: center;
+  }
+
+  .footer-strip .item {
+    background: var(--ivory);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 8px;
+    font-size: 0.74rem;
+    color: var(--navy);
+    font-weight: 600;
+  }
+
+  .footer-strip .item svg { width: 26px; height: 26px; margin-bottom: 6px; color: var(--gold); }
+
+  .final-line {
+    text-align: center;
+    margin: 30px auto 0;
+    color: var(--navy);
+    font-family: 'Amiri', serif;
+    font-size: 1.1rem;
+  }
+
+  /* ---------- Success overlay ---------- */
+  .success-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(11,29,58,0.72);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    padding: 20px;
+  }
+
+  .success-overlay.show { display: flex; }
+
+  .success-card {
+    background: var(--ivory);
+    border-radius: 20px;
+    padding: 44px 36px;
+    max-width: 380px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    animation: pop 0.35s ease;
+  }
+
+  @keyframes pop {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .success-icon {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+  }
+
+  .success-icon svg { width: 34px; height: 34px; color: var(--navy-deep); }
+
+  .success-card h3 {
+    font-family: 'Cairo', sans-serif;
+    color: var(--navy-deep);
+    font-size: 1.25rem;
+    margin-bottom: 8px;
+  }
+
+  .success-card p { color: var(--ink-soft); font-size: 0.9rem; margin-bottom: 22px; }
+
+  .success-card button {
+    background: var(--navy);
+    color: var(--ivory);
+    border: none;
+    padding: 11px 28px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 640px) {
+    .card-body { grid-template-columns: 1fr; }
+    .track-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-strip { grid-template-columns: repeat(2, 1fr); }
+    .card-header, .card-body { padding-left: 22px; padding-right: 22px; }
+    .fee-banner, .commit { margin-left: 22px; margin-right: 22px; }
+    .submit-wrap { padding-left: 22px; padding-right: 22px; }
+    .hero-title { font-size: 1.7rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="crest">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 3L2 8L12 13L22 8L12 3Z" stroke="#0b1d3a" stroke-width="1.4" stroke-linejoin="round" fill="#0b1d3a" fill-opacity="0.08"/>
+        <path d="M6 10.5V15.5C6 15.5 8.5 17.5 12 17.5C15.5 17.5 18 15.5 18 15.5V10.5" stroke="#0b1d3a" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M22 8V13.5" stroke="#0b1d3a" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div>
+      <div class="brand-name">I&amp;M School</div>
+      <div class="brand-sub">Excellence in Education</div>
+    </div>
+    <div class="hero-divider"></div>
+    <h1 class="hero-title">استمارة التسجيل<br>بكالوريا</h1>
+    <div class="hero-year">2027</div>
+    <p class="hero-tagline">التميّز في التعليم، طريقك نحو النجاح. أكمل بياناتك أدناه لتثبيت تسجيلك في مدرسة I&amp;M.</p>
+  </div>
+</header>
+
+<div class="progress-wrap">
+  <div class="progress-track">
+    <div class="progress-step active">البيانات الشخصية</div>
+    <div class="progress-step active">الشعبة</div>
+    <div class="progress-step active">التواصل</div>
+    <div class="progress-step active">التعهّد</div>
+  </div>
+</div>
+
+<main>
+  <form class="card" id="regForm" novalidate>
+
+    <div class="card-header">
+      <div class="num">١</div>
+      <div>
+        <h2>البيانات الشخصية</h2>
+        <p>الاسم الكامل وتاريخ الميلاد كما في الوثائق الرسمية</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="field">
+        <label for="lastName">اللقب <span class="req">*</span></label>
+        <input type="text" id="lastName" name="lastName" placeholder="مثال: بن علي" required>
+        <span class="error-msg">الرجاء إدخال اللقب</span>
+      </div>
+      <div class="field">
+        <label for="firstName">الاسم <span class="req">*</span></label>
+        <input type="text" id="firstName" name="firstName" placeholder="مثال: محمد أمين" required>
+        <span class="error-msg">الرجاء إدخال الاسم</span>
+      </div>
+      <div class="field full">
+        <label for="dob">تاريخ الميلاد <span class="req">*</span></label>
+        <input type="date" id="dob" name="dob" required>
+        <span class="error-msg">الرجاء إدخال تاريخ الميلاد</span>
+      </div>
+    </div>
+
+    <div class="card-header">
+      <div class="num">٢</div>
+      <div>
+        <h2>الشعبة</h2>
+        <p>اختر الشعبة الدراسية التي ترغب التسجيل فيها</p>
+      </div>
+    </div>
+    <div class="card-body single">
+      <div class="track-grid" role="radiogroup" aria-label="الشعبة">
+        <label class="track-option">
+          <input type="radio" name="track" value="علوم تجريبية" required>
+          <span class="box">علوم تجريبية</span>
+        </label>
+        <label class="track-option">
+          <input type="radio" name="track" value="رياضيات">
+          <span class="box">رياضيات</span>
+        </label>
+        <label class="track-option">
+          <input type="radio" name="track" value="تقني رياضي">
+          <span class="box">تقني رياضي</span>
+        </label>
+        <label class="track-option">
+          <input type="radio" name="track" value="تسيير واقتصاد">
+          <span class="box">تسيير واقتصاد</span>
+        </label>
+        <label class="track-option">
+          <input type="radio" name="track" value="آداب وفلسفة">
+          <span class="box">آداب وفلسفة</span>
+        </label>
+        <label class="track-option">
+          <input type="radio" name="track" value="لغات أجنبية">
+          <span class="box">لغات أجنبية</span>
+        </label>
+      </div>
+      <span class="error-msg" id="trackError" style="text-align:center; margin-top:4px;">الرجاء اختيار الشعبة</span>
+    </div>
+
+    <div class="card-header">
+      <div class="num">٣</div>
+      <div>
+        <h2>معلومات التواصل</h2>
+        <p>لتتمكن الإدارة من التواصل معك ومع ولي الأمر</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="field">
+        <label for="phone">رقم الهاتف <span class="req">*</span></label>
+        <input type="tel" id="phone" name="phone" placeholder="0X XX XX XX XX" required>
+        <span class="error-msg">الرجاء إدخال رقم هاتف صحيح</span>
+      </div>
+      <div class="field">
+        <label for="parentPhone">رقم هاتف الولي <span class="req">*</span></label>
+        <input type="tel" id="parentPhone" name="parentPhone" placeholder="0X XX XX XX XX" required>
+        <span class="error-msg">الرجاء إدخال رقم هاتف صحيح</span>
+      </div>
+      <div class="field full">
+        <label for="address">العنوان <span class="req">*</span></label>
+        <input type="text" id="address" name="address" placeholder="الحي، البلدية، الولاية" required>
+        <span class="error-msg">الرجاء إدخال العنوان</span>
+      </div>
+      <div class="field full">
+        <label for="origin">المؤسسة الأصلية <span class="req">*</span></label>
+        <input type="text" id="origin" name="origin" placeholder="اسم المؤسسة التي تدرس/تدرسين بها حاليًا" required>
+        <span class="error-msg">الرجاء إدخال اسم المؤسسة</span>
+      </div>
+    </div>
+
+    <div class="fee-banner">
+      <span class="label">مستحقات التسجيل</span>
+      <span class="amount">500 دج</span>
+    </div>
+
+    <div class="commit">
+      <div class="commit-title">تعهّد</div>
+      <p>أتعهد بصحة المعلومات المذكورة أعلاه، والالتزام بالقوانين الداخلية لمدرسة I&amp;M School.</p>
+      <label class="checkbox-row">
+        <input type="checkbox" id="agree" name="agree" required>
+        <span>أوافق على الشروط أعلاه وأؤكد صحة البيانات المُدخلة</span>
+      </label>
+      <span class="error-msg" id="agreeError">يجب الموافقة على التعهّد لإتمام التسجيل</span>
+    </div>
+
+    <div class="submit-wrap">
+      <button type="submit" class="submit">تأكيد التسجيل</button>
+      <p class="submit-note">تاريخ التسجيل سيُسجَّل تلقائيًا عند الإرسال</p>
+    </div>
+  </form>
+
+  <div class="footer-strip">
+    <div class="item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l9 4.5-9 4.5-9-4.5L12 3z"/><path d="M5 10.5v5c0 1.5 3 3 7 3s7-1.5 7-3v-5"/></svg>
+      <div>أطر تربوية مؤهلة</div>
+    </div>
+    <div class="item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5V5.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20"/></svg>
+      <div>مراجعة شاملة لكافة المواد</div>
+    </div>
+    <div class="item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.6" fill="currentColor"/></svg>
+      <div>متابعة فردية ومنتظمة</div>
+    </div>
+    <div class="item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 4h8v4a4 4 0 0 1-8 0V4z"/><path d="M4 5h4M16 5h4M12 12v4M9 20h6"/></svg>
+      <div>نحو النجاح والتميز</div>
+    </div>
+  </div>
+
+  <p class="final-line">معًا نحو مستقبل أفضل</p>
+</main>
+
+<div class="success-overlay" id="successOverlay">
+  <div class="success-card">
+    <div class="success-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+    </div>
+    <h3>تم استلام تسجيلك</h3>
+    <p>شكرًا لك. سيتم التواصل معك قريبًا من إدارة I&amp;M School لتأكيد الخطوات التالية.</p>
+    <button id="closeSuccess">حسنًا</button>
+  </div>
+</div>
+
+<script>
+  const form = document.getElementById('regForm');
+  const successOverlay = document.getElementById('successOverlay');
+  const closeSuccess = document.getElementById('closeSuccess');
+
+  function setInvalid(field, invalid) {
+    field.classList.toggle('invalid', invalid);
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    let valid = true;
+
+    ['lastName', 'firstName', 'dob', 'phone', 'parentPhone', 'address', 'origin'].forEach(id => {
+      const input = document.getElementById(id);
+      const field = input.closest('.field');
+      const isEmpty = input.value.trim() === '';
+      setInvalid(field, isEmpty);
+      if (isEmpty) valid = false;
+    });
+
+    const trackChecked = form.querySelector('input[name="track"]:checked');
+    document.getElementById('trackError').style.display = trackChecked ? 'none' : 'block';
+    if (!trackChecked) valid = false;
+
+    const agree = document.getElementById('agree');
+    document.getElementById('agreeError').style.display = agree.checked ? 'none' : 'block';
+    if (!agree.checked) valid = false;
+
+    if (!valid) {
+      const firstInvalid = form.querySelector('.invalid, #trackError[style*="block"]');
+      if (firstInvalid) firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    successOverlay.classList.add('show');
+  });
+
+  closeSuccess.addEventListener('click', () => {
+    successOverlay.classList.remove('show');
+    form.reset();
+    document.querySelectorAll('.invalid').forEach(f => f.classList.remove('invalid'));
+    document.getElementById('trackError').style.display = 'none';
+    document.getElementById('agreeError').style.display = 'none';
+  });
+
+  // Live-clear validation state as user types
+  form.querySelectorAll('input[type="text"], input[type="tel"], input[type="date"]').forEach(input => {
+    input.addEventListener('input', () => {
+      if (input.value.trim() !== '') setInvalid(input.closest('.field'), false);
+    });
+  });
+</script>
+
+</body>
+</html>

@@ -728,6 +728,7 @@
   const form = document.getElementById('regForm');
   const successOverlay = document.getElementById('successOverlay');
   const closeSuccess = document.getElementById('closeSuccess');
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyLXFPt67k5RtaNqI6QPRHvP5otUtxMKgs_pCf6JFYdcDv00MWro2CBjpyRk-irdHE-/exec";
 
   function setInvalid(field, invalid) {
     field.classList.toggle('invalid', invalid);
@@ -753,11 +754,59 @@
     document.getElementById('agreeError').style.display = agree.checked ? 'none' : 'block';
     if (!agree.checked) valid = false;
 
-    if (!valid) {
-      const firstInvalid = form.querySelector('.invalid, #trackError[style*="block"]');
-      if (firstInvalid) firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      return;
-    }
+ if (!valid) {
+
+  const firstInvalid = form.querySelector('.invalid, #trackError[style*="block"]');
+
+  if (firstInvalid) firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+  return;
+
+}
+
+const data = {
+
+  lastName: document.getElementById('lastName').value,
+
+  firstName: document.getElementById('firstName').value,
+
+  dob: document.getElementById('dob').value,
+
+  track: document.querySelector('input[name="track"]:checked').value,
+
+  phone: document.getElementById('phone').value,
+
+  parentPhone: document.getElementById('parentPhone').value,
+
+  address: document.getElementById('address').value,
+
+  origin: document.getElementById('origin').value
+
+};
+
+fetch(SCRIPT_URL, {
+
+  method: "POST",
+
+  body: JSON.stringify(data)
+
+})
+
+.then(res => res.json())
+
+.then(result => {
+
+  successOverlay.classList.add('show');
+
+})
+
+.catch(err => {
+
+  alert("حدث خطأ أثناء إرسال البيانات");
+
+  console.error(err);
+
+});
 
     successOverlay.classList.add('show');
   });
